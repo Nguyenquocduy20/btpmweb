@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page 1 - DataTable Đơn Giản</title>
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+    <style>
+        body { font-family: sans-serif; padding: 20px; background-color: #f4f4f9; }
+        .back-home { margin-bottom: 20px; display: inline-block; color: #007bff; text-decoration: none; font-weight: bold; }
+        h2 { color: #333; margin-bottom: 20px; }
+        /* Sửa lỗi shadow ở đây */
+        .container { 
+            background: #fff; 
+            padding: 20px; 
+            border-radius: 8px; 
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1); 
+            max-width: 1200px;
+            margin: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <a href="index.html" class="back-home">← Quay về trang chủ</a>
+        <h2>Ví dụ 1: DataTable mặc định (Không cấu hình)</h2>
+
+       <table id="userTable1" class="display" style="width:100%">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Họ tên</th>
+            <th>Email</th>
+            <th>Số điện thoại</th>
+            <th>Lớp</th>
+        </tr>
+    </thead>
+    <tbody>
+        </tbody>
+</table>
+
+<script src="https://code.jquery.com/jquery-3.7.0.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+
+<script>
+$(document).ready(function() {
+    // 1. Dữ liệu để trộn tên
+    const ho = ["Nguyễn", "Trần", "Lê", "Phạm", "Phan", "Vũ", "Đặng", "Bùi", "Đỗ", "Hồ", "Ngô"];
+    const tenDem = ["Quốc", "Thị", "Minh", "Văn", "Thu", "Ngọc", "Hoàng", "Thanh", "Đức", "Anh"];
+    const ten = ["Duy", "Lan", "Hùng", "Anh", "Thảo", "Tuấn", "Vy", "Sơn", "Trang", "Linh", "Phúc", "Tâm"];
+
+    let content = '';
+    
+    // 2. Tạo 150 dòng
+    for (let i = 1; i <= 150; i++) {
+        let rHo = ho[Math.floor(Math.random() * ho.length)];
+        let rDem = tenDem[Math.floor(Math.random() * tenDem.length)];
+        let rTen = ten[Math.floor(Math.random() * ten.length)];
+        let hoTen = `${rHo} ${rDem} ${rTen}`;
+
+        // Chia lớp TH01 - TH15
+        let soLop = (i % 15) === 0 ? 15 : (i % 15);
+        let lop = `D22_TH${soLop.toString().padStart(2, '0')}`;
+
+        content += `<tr>
+            <td>${i}</td>
+            <td>${hoTen}</td>
+            <td>user${i}@st.huflit.edu.vn</td>
+            <td>090${Math.floor(1000000 + Math.random() * 9000000)}</td>
+            <td>${lop}</td>
+        </tr>`;
+    }
+
+    // 3. Đổ dữ liệu vào tbody TRƯỚC khi gọi DataTable
+    $('#userTable1 tbody').html(content);
+
+    // 4. Khởi tạo DataTable mặc định (không cấu hình)
+    $('#userTable1').DataTable();
+});
+</script>
+</body>
+</html>
